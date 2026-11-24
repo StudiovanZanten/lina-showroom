@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { verkenner } from "./verkenner.mjs";
 
 const hier = dirname(fileURLToPath(import.meta.url));
 const dist = join(hier, "dist");
@@ -21,6 +22,8 @@ const ic = {
   help: `<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".6"/>`,
   spraak: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>`,
   net: `<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.5 18h9"/>`,
+  plan: `<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>`,
+  check: `<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>`,
   ster: `<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>`,
 };
 const svg = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
@@ -281,6 +284,7 @@ const DEMO_URL = "https://studiovanzanten.com/kennismaking?soort=lina";
 const MAIL = "mailto:info@studiovanzanten.com?subject=LINA";
 
 function pagina(t) {
+  const v = verkenner[t.lang];
   const m = t.mock;
   const isEn = t.lang === "en";
   const base = isEn ? "https://linanextgeneration.com" : "https://linanextgeneration.nl";
@@ -399,14 +403,26 @@ function pagina(t) {
 
 <section class="sectie" id="onderdelen">
   <div class="wrap">
-    <p class="kicker onthul">${t.modulesKicker}</p>
-    <h2 class="onthul">${t.modulesH2}</h2>
-    <div class="modules">
-      ${t.modules.map(([k, h, p, tags], i) => `<article class="module onthul${i === 0 || i === 4 ? " uit" : ""}" style="--i:${i}">
-        <div class="mod-ic">${svg(k)}</div>
-        <h3>${h}</h3><p>${p}</p>
-        <ul class="tags">${tags.map((x) => `<li>${x}</li>`).join("")}</ul>
-      </article>`).join("")}
+    <p class="kicker onthul">${v.kicker}</p>
+    <h2 class="onthul">${v.h2}</h2>
+    <p class="breed onthul">${v.p}</p>
+    <div class="verkenner onthul">
+      <div class="vk-tabs" role="tablist" aria-label="${v.kicker}">
+        ${v.tabs.map((tb, i) => `<button class="vk-tab" role="tab" id="tab-${tb.id}" aria-controls="paneel-${tb.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="vk-ic">${svg(tb.icon)}</span><span class="vk-naam">${tb.naam}</span><span class="vk-aantal">${tb.punten.length}</span></button>`).join("")}
+      </div>
+      <div class="vk-panelen">
+        ${v.tabs.map((tb, i) => `<div class="vk-paneel" role="tabpanel" id="paneel-${tb.id}" aria-labelledby="tab-${tb.id}"${i === 0 ? "" : " hidden"}>
+          <div class="vk-tekst">
+            <h3>${tb.naam}</h3>
+            <p>${tb.intro}</p>
+            <ul class="vk-punten">${tb.punten.map((x) => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <div class="vk-mock" aria-hidden="true">
+            <div class="vk-mock-kop"><span class="vk-mock-ic">${svg(tb.icon)}</span><b>${tb.mock.titel}</b></div>
+            ${tb.mock.rijen.map(([a, b, k]) => `<div class="vk-rij"><span>${a}</span><em class="lbl-${k}">${b}</em></div>`).join("")}
+          </div>
+        </div>`).join("")}
+      </div>
     </div>
   </div>
 </section>
