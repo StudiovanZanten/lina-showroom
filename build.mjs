@@ -542,6 +542,7 @@ function pagina(t) {
   <p class="wrap fictie">${t.footer.fictie}</p>
 </footer>
 <script src="/site.js" defer></script>
+<script src="https://studiovanzanten.com/teller.js" data-site="extern-lina" defer></script>
 </body>
 </html>`;
 }
