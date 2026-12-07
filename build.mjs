@@ -35,6 +35,7 @@ const T = {
     desc: "LINA is je digitale assistent. Eén systeem voor dagbesteding, deelnemers, team, HR, cijfers en koppelingen. Voor dagbestedingen, scholen, bedrijven en franchiseorganisaties.",
     nav: ["Wat LINA doet", "Voor franchise", "Veilig", "Starten"],
     demo: "Plan een demo",
+    probeer: "Probeer de demo",
     andereTaal: { label: "EN", href: "/en/" },
     hero: {
       kicker: "Next generation organisatie",
@@ -161,6 +162,7 @@ T.en = {
   desc: "LINA is your digital assistant. One system for day care, participants, team, HR, numbers and integrations. For day care, schools, businesses and franchise organisations.",
   nav: ["What LINA does", "For franchise", "Secure", "Get started"],
   demo: "Book a demo",
+  probeer: "Try the live demo (Dutch)",
   andereTaal: { label: "NL", href: "/" },
   hero: {
     kicker: "Next generation organisation",
@@ -281,6 +283,7 @@ T.en = {
 };
 
 const DEMO_URL = "https://studiovanzanten.com/kennismaking?soort=lina";
+const PROBEER_URL = "https://demo.linanextgeneration.nl";
 const MAIL = "mailto:info@studiovanzanten.com?subject=LINA";
 
 function pagina(t) {
@@ -333,7 +336,7 @@ function pagina(t) {
       <p class="lead onthul">${t.hero.lead}</p>
       <div class="knoppen onthul">
         <a class="knop" href="${DEMO_URL}">${t.demo}<span class="pijl">→</span></a>
-        <a class="knop knop-glas" href="#onderdelen">${t.hero.cta2}</a>
+        <a class="knop knop-glas" href="${PROBEER_URL}" target="_blank" rel="noopener">${t.probeer}</a>
       </div>
       <ul class="chips onthul">${t.hero.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
     </div>
@@ -523,6 +526,7 @@ function pagina(t) {
     <p>${t.slot.p}</p>
     <div class="knoppen">
       <a class="knop knop-wit" href="${DEMO_URL}">${t.demo}<span class="pijl">→</span></a>
+      <a class="knop knop-glas" href="${PROBEER_URL}" target="_blank" rel="noopener">${t.probeer}</a>
       <a class="knop knop-glas" href="${MAIL}">${t.slot.cta2}</a>
     </div>
   </div>
@@ -538,6 +542,7 @@ function pagina(t) {
   <p class="wrap fictie">${t.footer.fictie}</p>
 </footer>
 <script src="/site.js" defer></script>
+<script src="https://studiovanzanten.com/teller.js" data-site="extern-lina" defer></script>
 </body>
 </html>`;
 }
